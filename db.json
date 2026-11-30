@@ -1,7 +1,5 @@
 {
-  "users": [
-
-  ],
+  "users": [],
   "ride": [
     {
       "from": "Parwanoo",
@@ -22,6 +20,16 @@
       "price": "1000",
       "status": "active",
       "id": "wk3XyMXMa_I"
+    },
+    {
+      "from": "parwanoo",
+      "to": "nalagarh",
+      "passengers": "3",
+      "date": "2026-11-12",
+      "time": "02:00",
+      "price": "1000",
+      "status": "active",
+      "id": "wBQK67hhT6o"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

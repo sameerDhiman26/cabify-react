@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import "./offerRide.css";
 
@@ -153,5 +152,3 @@ function OfferRide() {
   );
 
 }
-
-export default OfferRide;
