@@ -8,5 +8,27 @@
       "id": "ULn4wtgpWT0"
     }
   ],
+  "ride": [
+    {
+      "from": "Parwanoo",
+      "to": "Amritsar",
+      "passengers": "1",
+      "date": "2026-11-12",
+      "time": "16:00",
+      "price": "1000",
+      "status": "active",
+      "id": "Nu4TpPuXF5A"
+    },
+    {
+      "from": "nalagarh",
+      "to": "parwanoo",
+      "passengers": "3",
+      "date": "2026-11-12",
+      "time": "02:00",
+      "price": "1000",
+      "status": "active",
+      "id": "wk3XyMXMa_I"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
