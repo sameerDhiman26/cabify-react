@@ -1,7 +1,11 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 
 function Login({ showSignup }) {
+
+    const navigate = useNavigate();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -25,6 +29,8 @@ function Login({ showSignup }) {
 
                 alert("Login successful");
 
+                navigate("/dashboard");
+
             } else {
                 alert("Invalid email or password");
             }
@@ -34,6 +40,8 @@ function Login({ showSignup }) {
             alert("Server error");
         }
     }
+
+
 
     return (
         <section>
@@ -71,6 +79,11 @@ function Login({ showSignup }) {
                     Login
                 </button>
             </form>
+
+            <div className="divider">
+                <span>OR</span>
+            </div>
+
 
             <p className="signup-text">
                 Don't have an account?

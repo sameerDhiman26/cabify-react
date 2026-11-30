@@ -1,7 +1,5 @@
-import { useState } from "react";
-import Home from "../home/Home";
 import SideBar from "../sidebar/SideBar";
-import { Outlet } from "react-router";
+import { Outlet } from "react-router-dom";
 
 function Dashboard() {
 

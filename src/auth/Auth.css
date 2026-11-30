@@ -10,7 +10,7 @@ body {
     background: #0f172a;
     color: #fff;
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: hidden;
 }
 
 
@@ -309,4 +309,25 @@ body {
 
 .hidden {
     display: none;
+}
+
+
+
+.google-btn {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: white;
+    color: #333;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.google-btn:hover {
+    transform: scale(1.03);
 }

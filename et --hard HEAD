@@ -1,0 +1,18 @@
+ db.json                                |  96 [32m++++++++[m
+ public/favicon.svg                     |   1 [31m-[m
+ public/icons.svg                       |  24 [31m--[m
+ src/App.jsx                            |  14 [32m+[m[31m-[m
+ src/auth/Auth.css                      |   2 [32m+[m[31m-[m
+ src/components/about/.gitkeep          |   0
+ src/components/dashboard/.gitkeep      |   0
+ src/components/dashboard/Dashboard.jsx |  22 [32m++[m
+ src/components/findRide/FindRide.css   | 337 [32m++++++++++++++++++++++++++[m
+ src/components/findRide/FindRide.jsx   | 275 [32m+++++++++++++++++++++[m
+ src/components/footer/.gitkeep         |   0
+ src/components/header/.gitkeep         |   0
+ src/components/home/Home.css           | 431 [32m+++++++++++++++++++++++++++++++++[m
+ src/components/home/Home.jsx           | 135 [32m+++++++++++[m
+ src/components/sidebar/SideBar.css     | 122 [32m++++++++++[m
+ src/components/sidebar/SideBar.jsx     |  67 [32m+++++[m
+ src/main.jsx                           |   1 [32m+[m
+ 17 files changed, 1497 insertions(+), 30 deletions(-)

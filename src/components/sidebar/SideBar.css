@@ -1,56 +1,122 @@
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+    font-family: "Poppins", sans-serif;
 }
 
-/* Sidebar */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+    background: #0f172a;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 32px 48px;
+    background:
+        radial-gradient(circle at 70% 20%, rgba(37, 99, 235, 0.16), transparent 32%),
+        linear-gradient(135deg, #0f172a, #111827);
+}
+
 .sidebar {
     width: 250px;
     height: 100vh;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
     background: #111827;
-    padding: 30px;
+    padding: 24px 18px;
     border-right: 1px solid #1f2937;
-    overflow-y: hidden;
+    overflow-y: auto;
 }
 
-/* Logo */
-.logo {
+.sidebar .logo {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 50px;
+    margin: 6px 8px 28px;
+    font-size: 22px;
+    font-weight: 700;
 }
 
-.logo i {
-    color: #2563EB;
-    font-size: 28px;
+.sidebar .logo h2 {
+    font-size: 22px;
+    font-weight: 700;
 }
 
-/* Sidebar Menu */
+.sidebar .logo i {
+    color: #2563eb;
+    font-size: 26px;
+}
+
 .sidebar ul {
     list-style: none;
 }
 
 .sidebar li {
-    padding: 15px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
+}
+
+.sidebar a,
+.sidebar .menu-item,
+.sidebar #logoutBtn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 14px;
     border-radius: 12px;
     cursor: pointer;
-    color: #CBD5E1;
-    transition: .3s;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.2s ease;
 }
 
-/* Hover and Active */
-.sidebar li:hover,
-.sidebar .active {
-    background: #2563EB;
-    color: white;
+.sidebar a:hover,
+.sidebar .menu-item:hover,
+.sidebar #logoutBtn:hover,
+.sidebar a.active {
+    background: #2563eb;
+    color: #ffffff;
 }
 
-/* Logout */
-.sidebar #logoutBtn {
-    cursor: pointer;
+@media (max-width: 800px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 16px;
+        border-right: none;
+        border-bottom: 1px solid #1f2937;
+    }
+
+    .sidebar .logo {
+        margin-bottom: 14px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .sidebar li {
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .main-content {
+        padding: 18px 16px 32px;
+    }
 }
