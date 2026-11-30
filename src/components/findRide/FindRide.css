@@ -1,0 +1,337 @@
+.findRide {
+    width: 100%;
+    color: #ffffff;
+}
+
+.findRide .quote-container {
+    padding: 0 0 8px;
+    margin: 0;
+}
+
+.findRide .quote-content h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    font-weight: 700;
+    margin: 0 0 20px;
+}
+
+.findRide .glow {
+    color: #60a5fa;
+    text-shadow: 0 0 12px rgba(37, 99, 235, 0.45);
+}
+
+.findRide .form-container {
+    width: 100%;
+    height: auto;
+    margin: 0 0 28px;
+    padding: 20px;
+    border: 1px solid #334155;
+    border-radius: 20px;
+    background: #131d2e;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.findRide .heading p {
+    margin: 0 0 4px;
+    color: #60a5fa;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.findRide .heading span {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.findRide .main-form {
+    height: auto;
+    margin-top: 18px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.findRide .main-input-box {
+    width: 100%;
+    min-width: 0;
+}
+
+.findRide .main-input-box label {
+    display: block;
+    margin-bottom: 8px;
+    color: #8da2be;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.findRide .input-box {
+    position: static;
+    width: 100%;
+    height: 52px;
+    margin: 0;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.findRide .input-box:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    transform: none;
+}
+
+.findRide .input-box i {
+    position: static;
+    top: auto;
+    left: auto;
+    transform: none;
+    color: #60a5fa;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.findRide .input-box input,
+.findRide .passenger-select {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: "Poppins", sans-serif;
+}
+
+.findRide .input-box input::placeholder {
+    color: #94a3b8;
+}
+
+.findRide .input-box input[type="date"],
+.findRide .input-box input[type="time"] {
+    color-scheme: dark;
+}
+
+.findRide .passenger-select {
+    cursor: pointer;
+}
+
+.findRide .passenger-select option {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.findRide .search-button {
+    height: 52px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 12px;
+    background: #2563eb;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: "Poppins", sans-serif;
+    white-space: nowrap;
+    position: static;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.findRide .search-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.findRide .other-rides-container {
+    width: 100%;
+    height: auto;
+    padding: 0;
+    display: block;
+}
+
+.findRide .other-rides-container h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+}
+
+.findRide .card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    height: auto;
+    padding: 0;
+}
+
+.findRide .no-rides {
+    margin: 0;
+    padding: 28px 20px;
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #94a3b8;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    font-size: 15px;
+}
+
+.findRide .findride-card {
+    width: 100%;
+    height: auto;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.findRide .userDetails {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+}
+
+.findRide .userIcon-card {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.findRide .driver-info h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.findRide .findride-card p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.findRide .icon-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.findRide .icon-card h2,
+.findRide .icon-card p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.findRide .findride-card i {
+    color: #60a5fa;
+    width: 16px;
+    text-align: center;
+}
+
+.findRide .divider {
+    margin: 4px 0;
+    border: none;
+    border-top: 1px solid #334155;
+    height: 0;
+    text-align: left;
+}
+
+.findRide .divider::before,
+.findRide .divider::after {
+    content: none;
+    display: none;
+}
+
+.findRide .other-details-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    position: static;
+    left: auto;
+    flex-wrap: wrap;
+}
+
+.findRide .other-details {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.findRide .other-details h2,
+.findRide .other-details p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: #e2e8f0;
+}
+
+.findRide .bottom-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.findRide .ride-price {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+@media (max-width: 1100px) {
+    .findRide .main-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .findRide .search-button {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .findRide .main-form {
+        grid-template-columns: 1fr;
+    }
+
+    .findRide .heading span {
+        font-size: 20px;
+    }
+
+    .findRide .form-container {
+        padding: 16px;
+    }
+}

@@ -1,5 +1,101 @@
 {
   "users": [
+    {
+      "name": "gagan",
+      "email": "gs8091420224@gmail.com",
+      "password": "Gagan@1322",
+      "id": "rv0kpD9jJzM"
+    }
+  ],
+   "rides": [
+    {
+      "id": "1",
+      "driver": "Rahul Sharma",
+      "car": "Swift Dzire",
+      "from": "Chandigarh",
+      "to": "Delhi",
+      "date": "2026-12-05",
+      "time": "08:30",
+      "seats": 3,
+      "price": 550
+    },
+    {
+      "id": "2",
+      "driver": "Aman Verma",
+      "car": "Hyundai Creta",
+      "from": "Panchkula",
+      "to": "Shimla",
+      "date": "2026-12-05",
+      "time": "06:00",
+      "seats": 2,
+      "price": 700
+    },
+    {
+      "id": "3",
+      "driver": "Karan Singh",
+      "car": "Honda City",
+      "from": "Chandigarh",
+      "to": "Ambala",
+      "date": "2026-12-06",
+      "time": "10:00",
+      "seats": 3,
+      "price": 250
+    },
+    {
+      "id": "4",
+      "driver": "Rohit Kumar",
+      "car": "Maruti Ertiga",
+      "from": "Delhi",
+      "to": "Chandigarh",
+      "date": "2026-12-06",
+      "time": "14:30",
+      "seats": 4,
+      "price": 600
+    },
+    {
+      "id": "5",
+      "driver": "Arjun Mehta",
+      "car": "Kia Seltos",
+      "from": "Mohali",
+      "to": "Amritsar",
+      "date": "2026-12-07",
+      "time": "07:30",
+      "seats": 3,
+      "price": 450
+    },
+    {
+      "id": "6",
+      "driver": "Vikas Thakur",
+      "car": "Toyota Innova",
+      "from": "Chandigarh",
+      "to": "Manali",
+      "date": "2026-12-08",
+      "time": "05:00",
+      "seats": 5,
+      "price": 1200
+    },
+    {
+      "id": "7",
+      "driver": "Harsh Malhotra",
+      "car": "Hyundai i20",
+      "from": "Zirakpur",
+      "to": "Ludhiana",
+      "date": "2026-12-09",
+      "time": "09:15",
+      "seats": 2,
+      "price": 350
+    },
+    {
+      "id": "8",
+      "driver": "Simran Kaur",
+      "car": "Tata Nexon",
+      "from": "Ambala",
+      "to": "Chandigarh",
+      "date": "2026-12-10",
+      "time": "11:00",
+      "seats": 3,
+      "price": 300
+    }
 
   ],
   "$schema": "./node_modules/json-server/schema.json"
