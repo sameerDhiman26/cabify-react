@@ -4,6 +4,7 @@ import Auth from "./auth/Auth";
 import Dashboard from "./components/dashboard/Dashboard";
 import Home from "./components/home/Home";
 import FindRide from "./components/findRide/FindRide";
+import OfferRide from "./components/offerRide/OfferRide";
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
                     <Route index element={<Navigate to="home" replace />} />
                     <Route path="home" element={<Home />} />
                     <Route path="findride" element={<FindRide />} />
+                    <Route path="offerride" element={<OfferRide/>} />
                 </Route>
             </Routes>
         </BrowserRouter>

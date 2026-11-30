@@ -152,3 +152,5 @@ function OfferRide() {
   );
 
 }
+
+export default OfferRide;

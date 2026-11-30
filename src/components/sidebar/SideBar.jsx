@@ -1,7 +1,15 @@
 import { NavLink } from "react-router-dom";
 import "./SideBar.css";
+import { useNavigate } from "react-router-dom";
 
 function SideBar() {
+
+    const navigate = useNavigate();
+
+    function handleLogout(){
+        localStorage.removeItem("currentUser");
+        navigate("/");
+    }
     return (
         <div className="sidebar">
             <div className="logo">
@@ -30,11 +38,15 @@ function SideBar() {
                     </NavLink>
                 </li>
 
-                <li className="menu-item offer-btn">
-                    <i className="fa-solid fa-car-side"></i>
-                    Offer Ride
+                <li>
+                    <NavLink
+                        to="/dashboard/offerride"
+                        className={({ isActive }) => (isActive ? "active" : "")}
+                    >
+                        <i className="fa-solid fa-car-side"></i>
+                        Offer Ride
+                    </NavLink>
                 </li>
-
                 <li className="menu-item trip-btn">
                     <i className="fa-solid fa-road"></i>
                     My Trips
@@ -55,9 +67,14 @@ function SideBar() {
                     Settings
                 </li>
 
-                <li id="logoutBtn">
+                <li  onClick={handleLogout}>
+                    <NavLink
+                        to="/dashboard/logout"
+                        className={({ isActive }) => (isActive ? "active" : "")}
+                    >
                     <i className="fa-solid fa-right-from-bracket"></i>
                     Logout
+                    </NavLink>
                 </li>
             </ul>
         </div>
