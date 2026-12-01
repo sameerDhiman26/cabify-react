@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Spring Boot Backend
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Environment variables
+.env
+.env.*
+!.env.example

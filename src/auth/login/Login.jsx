@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import { loginUser } from "../../service/authService";
 
 function Login({ showSignup }) {
 
@@ -14,34 +14,25 @@ function Login({ showSignup }) {
         e.preventDefault();
 
         try {
-            let response = await fetch("http://localhost:3000/users");
-            let users = await response.json();
 
-            let user = users.find(
-                user => user.email === email && user.password === password
+            let data = await loginUser({ email, password });
+
+            localStorage.setItem(
+                "currentUser",
+                JSON.stringify(data)
             );
 
-            if (user) {
-                localStorage.setItem(
-                    "currentUser",
-                    JSON.stringify(user)
-                );
+            alert("Login successful");
 
-                alert("Login successful");
-
-                navigate("/dashboard");
-
-            } else {
-                alert("Invalid email or password");
-            }
+            navigate("/dashboard");
 
         } catch (error) {
+
             console.log(error);
-            alert("Server error");
+            alert(error.message || "Server error");
+
         }
     }
-
-    
 
     return (
         <section>
