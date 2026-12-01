@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { signupUser } from "../../service/authService";
 
 function Signup({ showLogin }) {
 
@@ -33,17 +34,6 @@ function Signup({ showLogin }) {
         }
 
         try {
-            let response = await fetch("http://localhost:3000/users");
-            let users = await response.json();
-
-            let existingUser = users.find(
-                user => user.email === email
-            );
-
-            if (existingUser) {
-                alert("User already exists");
-                return;
-            }
 
             let user = {
                 name: name,
@@ -51,31 +41,20 @@ function Signup({ showLogin }) {
                 password: password
             };
 
-            let postResponse = await fetch("http://localhost:3000/users", {
-
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify(user)
-
-            });
-
-            let data = await postResponse.json();
+            await signupUser(user);
 
             alert("Signup successful");
 
             setName("");
             setEmail("");
             setPassword("");
+
             showLogin();
 
         } catch (error) {
 
             console.log(error);
-            alert("Server error");
+            alert(error.message || "Server error");
 
         }
     }
