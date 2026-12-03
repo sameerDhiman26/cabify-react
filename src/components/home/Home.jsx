@@ -1,135 +1,236 @@
-import { useNavigate } from "react-router-dom";
-import "./Home.css";
 
-function getUserName() {
-    try {
-        const savedUser = localStorage.getItem("currentUser");
+import { useEffect, useState } from "react";
+// import "./FindRide.css";
 
-        if (!savedUser) {
-            return "User";
-        }
+function formatDate(dateString) {
+    const date = new Date(dateString + "T00:00:00");
 
-        const user = JSON.parse(savedUser);
-
-        if (user.name) {
-            return user.name;
-        }
-
-        return "User";
-    } catch {
-        return "User";
-    }
+    return date.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short"
+    });
 }
 
-function Home() {
-    const navigate = useNavigate();
-    const userName = getUserName();
-    const userInitial = userName.charAt(0).toUpperCase() || "U";
+function FindRide() {
 
-    function goToFindRide() {
-        navigate("/dashboard/findride");
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [results, setResults] = useState([]);
+
+    const [from, setFrom] = useState("");
+    const [to, setTo] = useState("");
+    const [date, setDate] = useState("");
+    const [time, setTime] = useState("");
+    const [passengers, setPassengers] = useState("1");
+
+    async function getRides(filters = {}) {
+        setLoading(true); setError("");
+        try {
+            const params = new URLSearchParams(Object.entries(filters).filter(([, value]) => value !== ""));
+            const response = await fetch(`http://localhost:8080/api/rides?${params}`);
+            if (!response.ok) throw new Error("Could not load rides");
+            setResults(await response.json());
+        } catch (error) { setError(error.message); setResults([]); }
+        finally { setLoading(false); }
+    }
+    useEffect(() => { getRides(); }, []);
+    function handleSearch(event) {
+        event.preventDefault();
+        getRides({from, to, date, time, passengers});
     }
 
     return (
-        <div className="homepage">
-            <div className="topbar">
-                <div className="search">
-                    <i className="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" placeholder="Search destination" />
-                </div>
+        <div className="findRide">
 
-                <div className="profile">
-                    <i className="fa-regular fa-bell"></i>
-                    <div className="userIcon">{userInitial}</div>
+            <div className="quote-container">
+                <div className="quote-content">
+                    <h1>
+                        Find a ride that
+                        <br />
+                        <span className="glow">fits your journey.</span>
+                    </h1>
                 </div>
             </div>
 
-            <section className="hero">
-                <div className="hero-text">
-                    <h1 id="welcomeLine">Welcome Back, {userName}</h1>
-                    <p>
-                        Ready for your next ride? Find affordable rides or
-                        offer your own in seconds.
-                    </p>
-                    <button className="find-btn" onClick={goToFindRide}>
-                        Find Ride
+            <form className="form-container" onSubmit={handleSearch}>
+
+                <div className="heading">
+                    <p>Search Rides</p>
+                    <span>Where do you want to go?</span>
+                </div>
+
+                <div className="main-form">
+
+                    <div className="main-input-box">
+                        <label htmlFor="from" className="label-text">From</label>
+                        <div className="input-box">
+                            <i className="fa-solid fa-circle-dot"></i>
+                            <input
+                                type="text"
+                                id="from"
+                                placeholder="Enter starting place"
+                                value={from}
+                                onChange={(e) => setFrom(e.target.value)}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="main-input-box">
+                        <label htmlFor="to" className="label-text">To</label>
+                        <div className="input-box">
+                            <i className="fa-solid fa-location-dot"></i>
+                            <input
+                                type="text"
+                                id="to"
+                                placeholder="Enter destination"
+                                value={to}
+                                onChange={(e) => setTo(e.target.value)}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="main-input-box">
+                        <label htmlFor="date" className="label-text">Date</label>
+                        <div className="input-box">
+                            <i className="fa-regular fa-calendar"></i>
+                            <input
+                                type="date"
+                                id="date"
+                                value={date}
+                                onChange={(e) => setDate(e.target.value)}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="main-input-box">
+                        <label htmlFor="time" className="label-text">Time</label>
+                        <div className="input-box">
+                            <i className="fa-regular fa-clock"></i>
+                            <input
+                                type="time"
+                                id="time"
+                                value={time}
+                                onChange={(e) => setTime(e.target.value)}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="main-input-box">
+                        <label htmlFor="passengers" className="label-text">
+                            Passengers
+                        </label>
+
+                        <div className="input-box">
+                            <i className="fa-solid fa-user-group"></i>
+                            <select
+                                id="passengers"
+                                className="passenger-select"
+                                value={passengers}
+                                onChange={(e) => setPassengers(e.target.value)}
+                            >
+                                <option value="1">1 passenger</option>
+                                <option value="2">2 passengers</option>
+                                <option value="3">3 passengers</option>
+                                <option value="4">4 passengers</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" className="search-button">
+                        <i className="fa-solid fa-magnifying-glass"></i>
+                        Find Rides
                     </button>
-                </div>
-            </section>
 
-            <section className="stats">
-                <div className="card">
-                    <i className="fa-solid fa-route"></i>
-                    <h2>12</h2>
-                    <p>Trips Completed</p>
                 </div>
+            </form>
 
-                <div className="card">
-                    <i className="fa-solid fa-wallet"></i>
-                    <h2>₹4,580</h2>
-                    <p>Total Savings</p>
+            <div className="other-rides-container">
+
+                <h2>Available Rides ({results.length})</h2>
+
+                <div id="card-container" className="card-container">
+
+                    {loading ? <p>Loading rides...</p> : error ? <p role="alert">{error}</p> : results.length === 0 ? (
+
+                        <p className="no-rides">
+                            No rides available.
+                        </p>
+
+                    ) : (
+
+                        results.map((ride) => (
+
+                            <article className="findride-card" key={ride.id}>
+
+                                <div className="userDetails">
+
+                                    <div className="userIcon-card">
+                                        {ride.driver?.charAt(0)}
+                                    </div>
+
+                                    <div className="driver-info">
+                                        <h3>{ride.driver}</h3>
+                                        <p>{ride.car}</p>
+                                    </div>
+
+                                </div>
+
+                                <div className="icon-card">
+                                    <i className="fa-solid fa-circle-dot"></i>
+                                    <p>{ride.from}</p>
+                                </div>
+
+                                <div className="icon-card">
+                                    <i className="fa-solid fa-location-dot"></i>
+                                    <p>{ride.to}</p>
+                                </div>
+
+                                <div className="divider"></div>
+
+                                <div className="other-details-card">
+
+                                    <div className="other-details">
+                                        <i className="fa-regular fa-calendar"></i>
+                                        <p>{formatDate(ride.date)}</p>
+                                    </div>
+
+                                    <div className="other-details">
+                                        <i className="fa-regular fa-clock"></i>
+                                        <p>{ride.time}</p>
+                                    </div>
+
+                                    <div className="other-details">
+                                        <i className="fa-solid fa-user-group"></i>
+                                        <p>
+                                            {ride.seats} {ride.seats === 1 ? "seat" : "seats"}
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <div className="bottom-card">
+
+                                    <h3 className="ride-price">
+                                        ₹{ride.price}
+                                    </h3>
+
+                                    <p>
+                                        {ride.seats} {ride.seats === 1 ? "seat" : "seats"} left
+                                    </p>
+
+                                </div>
+
+                            </article>
+
+                        ))
+
+                    )}
+
                 </div>
+            </div>
 
-                <div className="card">
-                    <i className="fa-solid fa-star"></i>
-                    <h2>4.9</h2>
-                    <p>Your Rating</p>
-                </div>
-            </section>
-
-            <section className="actions">
-                <div className="action">
-                    <i className="fa-solid fa-car"></i>
-                    <h3 className="offer-btn">Offer Ride</h3>
-                </div>
-
-                <div className="action" onClick={goToFindRide}>
-                    <i className="fa-solid fa-location-arrow"></i>
-                    <h3 className="find-btn">Book Ride</h3>
-                </div>
-
-                <div className="action">
-                    <i className="fa-solid fa-users"></i>
-                    <h3>My Carpools</h3>
-                </div>
-            </section>
-
-            <section className="rides">
-                <h2>Recent Rides</h2>
-
-                <div className="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>From</th>
-                                <th>To</th>
-                                <th>Date</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Delhi</td>
-                                <td>Chandigarh</td>
-                                <td>22 Aug</td>
-                                <td>
-                                    <span className="completed">Completed</span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Mohali</td>
-                                <td>Patiala</td>
-                                <td>25 Aug</td>
-                                <td>
-                                    <span className="upcoming">Upcoming</span>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
         </div>
     );
 }
 
-export default Home;
+export default FindRide;
