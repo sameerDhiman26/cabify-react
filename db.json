@@ -1,13 +1,6 @@
 {
-  "users": [
-    {
-      "name": "gagan",
-      "email": "gs8091420224@gmail.com",
-      "password": "Gagan@1322",
-      "id": "rv0kpD9jJzM"
-    }
-  ],
-   "rides": [
+  "users": [],
+  "rides": [
     {
       "id": "1",
       "driver": "Rahul Sharma",
@@ -96,7 +89,6 @@
       "seats": 3,
       "price": 300
     }
-
   ],
   "$schema": "./node_modules/json-server/schema.json"
 }

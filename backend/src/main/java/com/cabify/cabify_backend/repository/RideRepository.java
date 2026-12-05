@@ -5,6 +5,9 @@ import org.springframework.data.repository.query.Param;
 import java.time.*;
 import java.util.List;
 public interface RideRepository extends JpaRepository<Ride,Long> {
+ @Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+ @Query("SELECT r FROM Ride r WHERE r.id = :id")
+ java.util.Optional<Ride> lockById(@Param("id") Long id);
  @Query("""
  SELECT r FROM Ride r WHERE r.status = 'ACTIVE' AND r.seats >= :seats
  AND (r.date > :today OR (r.date = :today AND r.time >= :now))

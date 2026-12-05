@@ -22,14 +22,53 @@ function FindRide() {
     const [time, setTime] = useState("");
     const [passengers, setPassengers] = useState("1");
 
-    // Fetch data from db.json
+    const [selectedRide, setSelectedRide] = useState(null);
+    const [seatCount, setSeatCount] = useState(1);
+    const [booking, setBooking] = useState(false);
+    const [message, setMessage] = useState("");
+    const [bookingError, setBookingError] = useState("");
+    const [bookedIds, setBookedIds] = useState([]);
+    const [loadError, setLoadError] = useState("");
+
+    function openBooking(ride) {
+        setSelectedRide(ride);
+        setSeatCount(1);
+        setBookingError("");
+        setMessage("");
+    }
+
+    async function confirmBooking() {
+        if (booking || !selectedRide || seatCount < 1 || seatCount > selectedRide.seats) return;
+        setBooking(true);
+        setBookingError("");
+        try {
+            const user = JSON.parse(localStorage.getItem("currentUser") || "null");
+            if (!user?.id) throw new Error("Please log in to book a ride.");
+            const response = await fetch("http://localhost:8080/api/bookings", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ userId: user.id, rideId: selectedRide.id, passengers: seatCount })
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.message || "Booking failed. Please refresh and try again.");
+            const update = list => list.map(r => r.id === data.rideId ? { ...r, seats: data.remainingSeats } : r).filter(r => r.seats > 0);
+            setRides(update);
+            setResults(list => update(list).filter(r => r.seats >= Number(passengers)));
+            setBookedIds(ids => [...ids, data.rideId]);
+            setSelectedRide(null);
+            setMessage(`Ride booked successfully! ${data.passengers} seat(s), total ₹${data.totalFare}. Your booking is saved in My Trips.`);
+        } catch (error) { setBookingError(error.message); }
+        finally { setBooking(false); }
+    }
+
+    // Fetch bookable rides from MySQL via Spring Boot
     useEffect(() => {
 
         async function getRides() {
 
             try {
-                const response = await fetch("http://localhost:3000/rides");
+                const response = await fetch("http://localhost:8080/api/rides");
 
+                if (!response.ok) throw new Error("Unable to load rides");
                 const data = await response.json();
 
                 console.log("Fetched Rides:", data);
@@ -38,11 +77,18 @@ function FindRide() {
                 setResults(data);
 
             } catch (error) {
-                console.log("Error fetching rides:", error);
+                setLoadError("Unable to load rides. Check that Spring Boot is running on port 8080.");
             }
         }
 
         getRides();
+        try {
+            const user = JSON.parse(localStorage.getItem("currentUser") || "null");
+            if (user?.id) fetch(`http://localhost:8080/api/bookings/user/${user.id}`)
+                .then(r => r.ok ? r.json() : [])
+                .then(list => setBookedIds(list.filter(b => b.status === "UPCOMING").map(b => b.rideId)))
+                .catch(() => {});
+        } catch { /* login data unavailable */ }
 
     }, []);
 
@@ -185,6 +231,8 @@ function FindRide() {
 
             <div className="other-rides-container">
 
+                {message && <p className="booking-success" role="status">{message}</p>}
+                {loadError && <p role="alert">{loadError}</p>}
                 <h2>Available Rides ({results.length})</h2>
 
                 <div id="card-container" className="card-container">
@@ -259,6 +307,9 @@ function FindRide() {
 
                                 </div>
 
+                                <button type="button" className="book-ride-button" disabled={bookedIds.includes(ride.id) || ride.seats < 1} onClick={() => openBooking(ride)}>
+                                    {bookedIds.includes(ride.id) ? "Already booked" : "Book Ride"}
+                                </button>
                             </article>
 
                         ))
@@ -268,6 +319,29 @@ function FindRide() {
                 </div>
             </div>
 
+            {selectedRide && <div className="booking-overlay" onClick={() => !booking && setSelectedRide(null)}>
+                <section className="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-title" onClick={e => e.stopPropagation()} onKeyDown={e => { if (e.key === "Escape" && !booking) setSelectedRide(null); }}>
+                    <div className="booking-header"><h2 id="booking-title">Book your ride</h2><button autoFocus type="button" aria-label="Close booking" disabled={booking} onClick={() => setSelectedRide(null)}>×</button></div>
+                    <div className="booking-driver"><strong>{selectedRide.driver}</strong><span>{selectedRide.car}</span></div>
+                    <dl className="booking-details">
+                        <dt>From</dt><dd>{selectedRide.from}</dd>
+                        <dt>To</dt><dd>{selectedRide.to}</dd>
+                        <dt>Date</dt><dd>{selectedRide.date}</dd>
+                        <dt>Time</dt><dd>{selectedRide.time}</dd>
+                        <dt>Available seats</dt><dd>{selectedRide.seats}</dd>
+                        <dt>Price per seat</dt><dd>₹{selectedRide.price}</dd>
+                    </dl>
+                    <label htmlFor="booking-seats">How many seats?</label>
+                    <div className="booking-counter">
+                        <button type="button" aria-label="Remove seat" disabled={booking || seatCount <= 1} onClick={() => setSeatCount(n => Math.max(1,n-1))}>−</button>
+                        <output id="booking-seats" aria-live="polite">{seatCount}</output>
+                        <button type="button" aria-label="Add seat" disabled={booking || seatCount >= selectedRide.seats} onClick={() => setSeatCount(n => Math.min(selectedRide.seats,n+1))}>+</button>
+                    </div>
+                    <div className="booking-total"><span>Total fare</span><strong>₹{(Number(selectedRide.price)*seatCount).toFixed(2)}</strong></div>
+                    {bookingError && <p className="booking-error" role="alert">{bookingError}</p>}
+                    <button type="button" className="book-ride-button" disabled={booking} onClick={confirmBooking}>{booking ? "Booking..." : "Confirm Booking"}</button>
+                </section>
+            </div>}
         </div>
     );
 }

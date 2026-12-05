@@ -335,3 +335,22 @@
         padding: 16px;
     }
 }
+
+/* Booking popup — scoped to Find Ride */
+.findRide .book-ride-button { width:100%; padding:12px; border:0; border-radius:9px; background:#2563eb; color:white; font-weight:600; cursor:pointer; }
+.findRide .book-ride-button:disabled, .findRide .booking-counter button:disabled { opacity:.45; cursor:not-allowed; }
+.findRide .booking-overlay { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,.72); }
+.findRide .booking-modal { box-sizing:border-box; width:440px; max-width:100%; max-height:90vh; overflow:auto; background:#172337; color:#f8fafc; border:1px solid #334155; border-radius:16px; padding:24px; box-shadow:0 20px 60px #0008; }
+.findRide .booking-header,.findRide .booking-total { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.findRide .booking-header h2 { margin:0; font-size:23px; }
+.findRide .booking-header button,.findRide .booking-counter button { background:#26364d; border:1px solid #475569; color:white; border-radius:8px; width:40px; height:40px; font-size:22px; cursor:pointer; }
+.findRide .booking-driver { display:flex; flex-direction:column; gap:4px; margin-top:18px; }
+.findRide .booking-driver span,.findRide .booking-details dt { color:#a9b8cc; }
+.findRide .booking-details { display:grid; grid-template-columns:1fr 1.3fr; gap:10px; padding:16px 0; border-block:1px solid #334155; }
+.findRide .booking-details dd { margin:0; text-align:right; overflow-wrap:anywhere; }
+.findRide .booking-counter { display:flex; align-items:center; gap:18px; margin:10px 0 18px; }
+.findRide .booking-counter output { min-width:30px; text-align:center; font-weight:bold; }
+.findRide .booking-total { padding:15px 0; border-top:1px solid #334155; }
+.findRide .booking-total strong { font-size:23px; }
+.findRide .booking-error { color:#fca5a5; }
+.findRide .booking-success { color:#86efac; }

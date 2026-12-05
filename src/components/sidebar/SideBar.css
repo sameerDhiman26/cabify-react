@@ -34,6 +34,11 @@
     padding: 24px 18px;
     border-right: 1px solid #1f2937;
     overflow-y: auto;
+    height: 100vh;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
 }
 
 .sidebar .logo {
