@@ -29,8 +29,6 @@ public class SecurityConfig {
             .csrf(AbstractHttpConfigurer::disable)
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
-                // abhi baaki endpoints bhi open hain taaki doston ka kaam block na ho;
-                // JWT/session baad me lagayenge to yahan .authenticated() karna hai
                 .anyRequest().permitAll()
             );
         return http.build();
