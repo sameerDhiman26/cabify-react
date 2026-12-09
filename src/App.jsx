@@ -3,7 +3,7 @@ import Auth from "./auth/Auth";
 import Dashboard from "./components/dashboard/Dashboard";
 import Home from "./components/home/Home";
 import FindRide from "./components/findRide/FindRide";
-import OfferRide from "./components/offerRide/OfferRide";
+import OfferRide from "./components/offerRide/offerRide";
 import Trips from "./components/myTrips/Trips";
 import Wallet from "./components/wallet/Wallet";
 import Messages from "./components/messages/Messages";
