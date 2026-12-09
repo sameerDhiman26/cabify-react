@@ -1,0 +1,202 @@
+.settingsPage {
+    display: block;
+    width: 750px;
+    max-width: 95%;
+    margin: 40px auto;
+}
+
+.settings-header {
+    margin-bottom: 25px;
+}
+
+.settings-header h1 {
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.settings-header p {
+    color: #94A3B8;
+    font-size: 15px;
+}
+
+
+.settings-card {
+    background: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+
+
+
+.settings-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid #334155;
+}
+
+.settings-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(37, 99, 235, 0.15);
+    color: #2563EB;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+}
+
+.settings-title h2 {
+    font-size: 20px;
+    margin-bottom: 3px;
+}
+
+.settings-title p {
+    color: #94A3B8;
+    font-size: 14px;
+}
+
+
+
+
+.theme-setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.theme-setting h3 {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.theme-setting p {
+    color: #94A3B8;
+    font-size: 14px;
+}
+
+
+
+
+.theme-switch {
+    position: relative;
+    width: 64px;
+    height: 34px;
+}
+
+.theme-switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    
+
+    background: #111827;
+
+    border: 1px solid #334155;
+    border-radius: 30px;
+
+   
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.slider::before {
+    
+
+    position: absolute;
+
+    width: 26px;
+    height: 26px;
+
+    left: 3px;
+
+    background: #2563EB;
+
+    border-radius: 50%;
+
+   
+}
+
+
+
+.slider i {
+    font-size: 12px;
+    z-index: 1;
+    color: white;
+}
+
+
+
+
+.setting-input {
+    margin-bottom: 18px;
+}
+
+.setting-input label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #CBD5E1;
+    font-size: 14px;
+}
+
+.setting-input input {
+    width: 100%;
+    height: 55px;
+
+    padding: 0 18px;
+
+    background: #111827;
+    color: white;
+
+    border: 1px solid #334155;
+    border-radius: 12px;
+
+  
+
+}
+
+.setting-input input::placeholder {
+    color: #64748B;
+}
+
+.setting-input input:focus {
+    border-color: #2563EB;
+
+   
+}
+
+
+
+.change-password-btn {
+    background: #2563EB;
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    padding: 14px 25px;
+
+
+}
+
+.change-password-btn:hover {
+    background: #1D4ED8;
+   
+}

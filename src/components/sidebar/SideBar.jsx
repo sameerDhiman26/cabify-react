@@ -47,24 +47,39 @@ function SideBar() {
                         Offer Ride
                     </NavLink>
                 </li>
-                <li className="menu-item trip-btn">
+                <li> 
+                    <NavLink 
+                    to="/dashboard/mytrips"
+                        className={({ isActive }) => (isActive ? "active" : "")}>
                     <i className="fa-solid fa-road"></i>
                     My Trips
+                    </NavLink>
                 </li>
 
-                <li className="menu-item message-btn">
+                <li>
+                    <NavLink 
+                    to="/dashboard/messages"
+                        className={({ isActive }) => (isActive ? "active" : "")}>
                     <i className="fa-solid fa-message"></i>
                     Messages
+                    </NavLink>
                 </li>
 
-                <li className="menu-item wallet-btn">
+                <li> <NavLink 
+                    to="/dashboard/wallet"
+                        className={({ isActive }) => (isActive ? "active" : "")}>
                     <i className="fa-solid fa-wallet"></i>
                     Wallet
+                    </NavLink>
                 </li>
 
-                <li className="menu-item settings-btn">
+                <li>
+                    <NavLink 
+                    to="/dashboard/settings"
+                        className={({ isActive }) => (isActive ? "active" : "")}>
                     <i className="fa-solid fa-gear"></i>
                     Settings
+                    </NavLink>
                 </li>
 
                 <li  onClick={handleLogout}>

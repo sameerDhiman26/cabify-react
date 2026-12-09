@@ -1,0 +1,202 @@
+*{
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+body{
+    font-family:'Poppins',sans-serif;
+    background:hsl(222, 47%, 11%);
+    color:#fff;
+    min-height:100vh;
+}
+.main-section{
+    max-width: 800px ;
+    width: 100%;
+    margin: 40px auto; 
+    padding: 0 20px;
+}
+.top-main{
+    display: flex;
+   justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.offer-link{
+    display: inline-block;
+    color: rgb(211, 211, 221);
+    text-decoration: none;
+    background-color:rgb(37, 99, 235);
+    padding: 5px;
+    border-radius: 8px ;
+}
+ .offer-link:hover{
+    background-color:rgb(24, 71, 172);
+    
+ }
+
+ .filter-section{
+      display: flex;
+      background-color:#1e293b;
+      margin-top: 10px;
+      margin-bottom: 10px;
+     
+      gap: 8px;
+ }
+ .filter-btn{
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    
+    border-radius: 8px;
+    background: transparent;
+    color: #94a3b8;
+   
+    
+    
+ }
+.filter-btn:hover {
+    color: #ffffff;
+}
+.active{
+   background-color: #2563eb;
+    color: #ffffff;
+    
+}
+
+
+.booking-box {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.empty-box {
+    background-color: #111827;
+    border: 1px dashed #334155;
+    border-radius: 20px;
+    padding: 60px 20px;
+    text-align: center;
+    
+}
+
+.empty-box i {
+    
+    color: #3b82f6;
+    margin-bottom: 8px;
+}
+
+.empty-box p {
+    color: #94a3b8;
+    
+    
+}
+.rides-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.trip-card {
+    background-color: #111827;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.trip-route {
+    margin-bottom: 15px;
+}
+
+.trip-route h3 {
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.trip-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 25px;
+    margin-bottom: 15px;
+}
+
+.trip-details p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.trip-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.cancel-btn{
+     padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+}
+.complete-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    
+}
+
+.cancel-btn {
+    background-color: #dc2626;
+}
+
+.cancel-btn:hover {
+    background-color: #b91c1c;
+}
+
+.complete-btn {
+    background-color: #2563eb;
+}
+
+.complete-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Layout for demo trip cards */
+.empty-box:has(.rides-list) {
+    padding: 20px;
+    border-style: solid;
+    text-align: left;
+}
+
+.rides-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.trip-card {
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .top-main {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .filter-section {
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        min-width: 90px;
+    }
+
+    .trip-details {
+        flex-direction: column;
+        gap: 7px;
+    }
+}

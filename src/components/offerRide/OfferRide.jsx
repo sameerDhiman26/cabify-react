@@ -26,19 +26,26 @@ function OfferRide() {
       return;
     }
 
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+    if (!currentUser) {
+      alert("Please login again.");
+      return;
+    }
+
     const offerRideData = {
       from: from.trim(),
       to: to.trim(),
-      passengers: seats,
+      seats: Number(seats),
       date,
       time,
-      price,
-      status: "active",
+      price: Number(price),
+      driverId: currentUser.id,
     };
 
     try {
 
-      const response = await fetch("http://localhost:3000/ride", {
+      const response = await fetch("http://localhost:8080/api/offerride", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -46,11 +53,11 @@ function OfferRide() {
         body: JSON.stringify(offerRideData),
       });
 
-      if (!response.ok) {
-        throw new Error("Failed to publish ride");
-      }
-
       const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to publish ride");
+      }
 
       console.log("Ride Published Successfully");
       console.log(data);
@@ -67,7 +74,7 @@ function OfferRide() {
     } catch (error) {
 
       console.error(error);
-      alert("Error! Make sure json-server is running.");
+      alert(error.message || "Error! Make sure backend is running.");
 
     }
 
