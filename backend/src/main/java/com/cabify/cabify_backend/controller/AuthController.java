@@ -29,7 +29,6 @@ public class AuthController {
         this.passwordEncoder = passwordEncoder;
     }
 
-    // ---------- request bodies ----------
 
     public record SignupRequest(
             @NotBlank @Pattern(regexp = "^[A-Za-z ]{2,30}$") String name,
@@ -44,7 +43,6 @@ public class AuthController {
     ) {
     }
 
-    // ---------- endpoints ----------
 
     @PostMapping("/signup")
     public ResponseEntity<?> signup(@Valid @RequestBody SignupRequest request) {
@@ -77,7 +75,6 @@ public class AuthController {
         return ResponseEntity.ok(toResponse(found.get()));
     }
 
-    // password kabhi frontend ko wapas nahi bhejna
     private Map<String, Object> toResponse(User user) {
         return Map.of(
                 "id", user.getId(),
